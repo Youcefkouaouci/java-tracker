@@ -46,6 +46,3 @@ Pour lancer la suite de tests unitaires (couvrant la logique métier et les serv
 ```bash
 mvn test
 ```
-
-## Auteur
-*   **Rania** - ESGI 2ème année
