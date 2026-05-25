@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="fr.esgi.tracker.controller.MainController"
+            prefHeight="600.0" prefWidth="800.0"
+            styleClass="root">
+
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="Fichier">
+                    <items>
+                        <MenuItem text="Sauvegarder Piste..." onAction="#onSave"/>
+                        <MenuItem text="Charger Piste..." onAction="#onLoad"/>
+                        <SeparatorMenuItem />
+                        <MenuItem text="Charger un Sample..." onAction="#onLoadSample"/>
+                    </items>
+                </Menu>
+                <Menu text="Aide">
+                    <items>
+                        <MenuItem text="À propos" onAction="#onAbout"/>
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+
+    <center>
+        <TableView fx:id="trackTableView">
+            <columns>
+                <TableColumn fx:id="lineColumn" text="Ligne" prefWidth="75" style="-fx-alignment: CENTER;"/>
+                <TableColumn fx:id="noteColumn" text="Note" prefWidth="200"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <right>
+        <VBox alignment="TOP_CENTER" spacing="15" prefWidth="120">
+            <padding>
+                <Insets top="20" right="10" bottom="10" left="10"/>
+            </padding>
+            
+            <Button fx:id="playButton" text="Play" onAction="#onPlayButtonPressed" styleClass="control-button" prefWidth="80"/>
+            <Button fx:id="stopButton" text="Stop" onAction="#onStopButtonPressed" styleClass="control-button" prefWidth="80"/>
+            <Button fx:id="clearButton" text="Clear" onAction="#onClearButtonPressed" styleClass="clear-button" prefWidth="80"/>
+
+            <Label text="Tempo (BPM)" style="-fx-padding-top: 20;"/>
+            <Label fx:id="tempoLabel" text="120">
+                <font>
+                    <Font name="System Bold" size="18.0"/>
+                </font>
+            </Label>
+            <Slider fx:id="tempoSlider" min="60" max="240" value="120" blockIncrement="1"/>
+
+        </VBox>
+    </right>
+
+    <bottom>
+        <StackPane alignment="TOP_LEFT" prefHeight="120">
+            <!-- Piano 2 octaves -->
+            <HBox spacing="1">
+                <Button fx:id="keyC2" text="C2" onAction="#onPianoKeyPressed" styleClass="white-key" prefWidth="40" prefHeight="120"/>
+                <Button fx:id="keyD2" text="D2" onAction="#onPianoKeyPressed" styleClass="white-key" prefWidth="40" prefHeight="120"/>
+                <Button fx:id="keyE2" text="E2" onAction="#onPianoKeyPressed" styleClass="white-key" prefWidth="40" prefHeight="120"/>
+                <Button fx:id="keyF2" text="F2" onAction="#onPianoKeyPressed" styleClass="white-key" prefWidth="40" prefHeight="120"/>
+                <Button fx:id="keyG2" text="G2" onAction="#onPianoKeyPressed" styleClass="white-key" prefWidth="40" prefHeight="120"/>
+                <Button fx:id="keyA2" text="A2" onAction="#onPianoKeyPressed" styleClass="white-key" prefWidth="40" prefHeight="120"/>
+                <Button fx:id="keyB2" text="B2" onAction="#onPianoKeyPressed" styleClass="white-key" prefWidth="40" prefHeight="120"/>
+                <Button fx:id="keyC3" text="C3" onAction="#onPianoKeyPressed" styleClass="white-key" prefWidth="40" prefHeight="120"/>
+                <Button fx:id="keyD3" text="D3" onAction="#onPianoKeyPressed" styleClass="white-key" prefWidth="40" prefHeight="120"/>
+                <Button fx:id="keyE3" text="E3" onAction="#onPianoKeyPressed" styleClass="white-key" prefWidth="40" prefHeight="120"/>
+                <Button fx:id="keyF3" text="F3" onAction="#onPianoKeyPressed" styleClass="white-key" prefWidth="40" prefHeight="120"/>
+                <Button fx:id="keyG3" text="G3" onAction="#onPianoKeyPressed" styleClass="white-key" prefWidth="40" prefHeight="120"/>
+                <Button fx:id="keyA3" text="A3" onAction="#onPianoKeyPressed" styleClass="white-key" prefWidth="40" prefHeight="120"/>
+                <Button fx:id="keyB3" text="B3" onAction="#onPianoKeyPressed" styleClass="white-key" prefWidth="40" prefHeight="120"/>
+            </HBox>
+            <HBox spacing="1" mouseTransparent="true">
+                <padding>
+                    <Insets left="25"/>
+                </padding>
+                <Button fx:id="keyCS2" text="C#2" onAction="#onPianoKeyPressed" styleClass="black-key" prefWidth="30" prefHeight="80" mouseTransparent="false"/>
+                <Button fx:id="keyDS2" text="D#2" onAction="#onPianoKeyPressed" styleClass="black-key" prefWidth="30" prefHeight="80" mouseTransparent="false"/>
+                <Region prefWidth="40" HBox.hgrow="NEVER"/>
+                <Button fx:id="keyFS2" text="F#2" onAction="#onPianoKeyPressed" styleClass="black-key" prefWidth="30" prefHeight="80" mouseTransparent="false"/>
+                <Button fx:id="keyGS2" text="G#2" onAction="#onPianoKeyPressed" styleClass="black-key" prefWidth="30" prefHeight="80" mouseTransparent="false"/>
+                <Button fx:id="keyAS2" text="A#2" onAction="#onPianoKeyPressed" styleClass="black-key" prefWidth="30" prefHeight="80" mouseTransparent="false"/>
+                <Region prefWidth="40" HBox.hgrow="NEVER"/>
+                <Button fx:id="keyCS3" text="C#3" onAction="#onPianoKeyPressed" styleClass="black-key" prefWidth="30" prefHeight="80" mouseTransparent="false"/>
+                <Button fx:id="keyDS3" text="D#3" onAction="#onPianoKeyPressed" styleClass="black-key" prefWidth="30" prefHeight="80" mouseTransparent="false"/>
+                <Region prefWidth="40" HBox.hgrow="NEVER"/>
+                <Button fx:id="keyFS3" text="F#3" onAction="#onPianoKeyPressed" styleClass="black-key" prefWidth="30" prefHeight="80" mouseTransparent="false"/>
+                <Button fx:id="keyGS3" text="G#3" onAction="#onPianoKeyPressed" styleClass="black-key" prefWidth="30" prefHeight="80" mouseTransparent="false"/>
+                <Button fx:id="keyAS3" text="A#3" onAction="#onPianoKeyPressed" styleClass="black-key" prefWidth="30" prefHeight="80" mouseTransparent="false"/>
+            </HBox>
+        </StackPane>
+    </bottom>
+
+</BorderPane>

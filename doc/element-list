@@ -1,0 +1,6 @@
+fr.esgi.tracker
+fr.esgi.tracker.business
+fr.esgi.tracker.controller
+fr.esgi.tracker.service
+fr.esgi.tracker.service.impl
+fr.esgi.tracker.util

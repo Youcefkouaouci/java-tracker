@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!--
+  On utilise une VBox pour aligner verticalement nos textes.
+  On lie la vue à son contrôleur, même s'il sera simple.
+-->
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="fr.esgi.tracker.controller.AboutController"
+      alignment="CENTER" spacing="10" prefWidth="400" prefHeight="250">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Tracker ESGI">
+        <font>
+            <Font name="System Bold" size="24.0"/>
+        </font>
+    </Label>
+
+    <Label text="Réalisé par : Rania Youcef Adrien" wrapText="true"/>
+
+    <Label text="Contexte : Projet final de 3ème année en Architecture Logicielle et Java Avancé à l'ESGI."
+           textAlignment="CENTER" wrapText="true"/>
+
+    <Label text="Description : Une application de type 'tracker' musical permettant de composer une mélodie sur une piste de 64 lignes et de la sauvegarder."
+           textAlignment="CENTER" wrapText="true"/>
+
+</VBox>

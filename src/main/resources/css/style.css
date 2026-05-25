@@ -1,0 +1,192 @@
+/* Style général pour le thème sombre */
+.root {
+    -fx-background-color: #212121;
+    -fx-accent: #007ACC;
+    -fx-base: #3C3F41;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-text-fill: #E0E0E0;
+}
+
+/* --- Style de la Grille (TableView) --- */
+.table-view {
+    -fx-background-color: #2D2D2D;
+    -fx-border-color: #444444;
+    -fx-border-width: 0 0 0 0;
+    -fx-table-cell-border-color: #3A3A3A;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #3C3F41;
+    -fx-border-color: #444444;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #BBBBBB;
+    -fx-font-weight: bold;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #DDDDDD;
+    -fx-padding: 5;
+    -fx-alignment: CENTER-LEFT;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #2D2D2D;
+}
+.table-row-cell:even {
+    -fx-background-color: #333333;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: -fx-accent;
+    -fx-text-fill: white;
+}
+
+/* --- Style des Boutons Généraux --- */
+.button {
+    -fx-background-color: -fx-base;
+    -fx-text-fill: -fx-text-fill;
+    -fx-border-color: #555555;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 5 10 5 10;
+}
+
+.button:hover {
+    -fx-background-color: #555555;
+}
+
+.button:pressed {
+    -fx-background-color: -fx-accent;
+    -fx-text-fill: white;
+}
+
+.control-button {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-border-color: #388E3C;
+}
+
+.control-button:hover {
+    -fx-background-color: #66BB6A;
+}
+
+.control-button:pressed {
+    -fx-background-color: #388E3C;
+}
+
+/* --- NOUVEAU STYLE POUR LE BOUTON CLEAR --- */
+.clear-button {
+    -fx-background-color: #D32F2F; /* Rouge danger */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.clear-button:hover {
+    -fx-background-color: #F44336; /* Rouge plus clair au survol */
+}
+
+.clear-button:pressed {
+    -fx-background-color: #B71C1C; /* Rouge plus foncé au clic */
+}
+
+
+/* --- STYLE DU PIANO RÉALISTE --- */
+
+/* Style pour les touches blanches */
+.white-key {
+    /* Dégradé subtil pour le volume : blanc cassé vers blanc pur */
+    -fx-background-color: linear-gradient(to bottom, #F5F5F5 0%, #FFFFFF 100%);
+
+    /* Bordures pour délimiter les touches */
+    -fx-border-color: #999999;
+    -fx-border-width: 0 1 1 1;
+    -fx-background-radius: 0 0 5 5;
+    -fx-border-radius: 0 0 5 5;
+
+    /* Ombre portée pour donner du relief */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 0, 1);
+    -fx-text-fill: #555555;
+    -fx-alignment: BOTTOM-CENTER;
+    -fx-padding: 0 0 5 0;
+}
+
+.white-key:hover {
+    -fx-background-color: linear-gradient(to bottom, #E0E0E0 0%, #F0F0F0 100%);
+}
+
+.white-key:pressed {
+    /* Effet d'enfoncement : on assombrit et on décale l'ombre */
+    -fx-background-color: linear-gradient(to bottom, #D0D0D0 0%, #E0E0E0 100%);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 1, 0, 0, 0);
+    -fx-translate-y: 1;
+}
+
+/* Style pour les touches noires */
+.black-key {
+    /* Dégradé pour effet plastique noir brillant */
+    -fx-background-color: linear-gradient(to bottom, #111111 0%, #444444 100%);
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+
+    /* Arrondi en bas */
+    -fx-background-radius: 0 0 3 3;
+    -fx-border-radius: 0 0 3 3;
+
+    /* Ombre portée plus forte car elles sont surélevées */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 4, 0, 2, 2);
+    -fx-text-fill: white;
+    -fx-alignment: BOTTOM-CENTER;
+    -fx-padding: 0 0 10 0;
+    -fx-font-size: 10px;
+}
+
+.black-key:hover {
+    -fx-background-color: linear-gradient(to bottom, #222222 0%, #555555 100%);
+}
+
+.black-key:pressed {
+    -fx-background-color: linear-gradient(to bottom, #000000 0%, #333333 100%);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 1, 1);
+    -fx-translate-y: 1;
+}
+
+/* --- Style de la barre de menu --- */
+.menu-bar {
+    -fx-background-color: #3C3F41;
+    -fx-border-color: #444444;
+    -fx-border-width: 0 0 1 0;
+}
+.menu .label, .menu-item .label {
+    -fx-text-fill: #BBBBBB;
+}
+
+.menu:hover, .menu-item:hover {
+    -fx-background-color: #555555;
+}
+
+.menu-item:focused {
+    -fx-background-color: -fx-accent;
+}
+
+/* --- Style du Slider --- */
+.slider .track {
+    -fx-background-color: #555555;
+    -fx-background-radius: 5;
+    -fx-pref-height: 6px;
+}
+
+.slider .thumb {
+    -fx-background-color: -fx-accent;
+    -fx-background-radius: 5;
+    -fx-pref-width: 12px;
+    -fx-pref-height: 12px;
+}
+
+.slider .thumb:hover {
+    -fx-background-color: derive(-fx-accent, 20%);
+}

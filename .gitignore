@@ -1,0 +1,13 @@
+# Fichiers de configuration de l'IDE
+.idea/
+*.iml
+
+# Fichiers générés par Maven
+target/
+
+# Fichiers de log
+*.log
+
+# Fichiers spécifiques à l'OS
+.DS_Store
+Thumbs.db
